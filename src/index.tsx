@@ -17,6 +17,7 @@ type Block = {
     icon: string;
     type: string;
     page?: string;
+    live?: boolean;
     metadata?: {
         "tui-name"?: string;
         [key: string]: any;
@@ -284,7 +285,7 @@ function ProfilePage({ userData, onBack, onNavigate }: { userData: UserData; onB
         const fetchBlocks = async () => {
             setLoadingBlocks(true);
             try {
-                const response = await fetch(`https://doras.to/api/user/${userData.username}/blocks?allblocks=true&filter=type:link,twitch`);
+                const response = await fetch(`https://doras.to/api/user/${userData.username}/blocks?allblocks=true&filter=type:link,twitch&live=true`);
                 const data = await response.json();
 
                 // Remove duplicates based on URL
@@ -337,8 +338,12 @@ function ProfilePage({ userData, onBack, onNavigate }: { userData: UserData; onB
         // Add blocks as selectable options
         pageBlocks.forEach((block) => {
             const displayName = block.metadata?.["tui-name"] || block.name;
+            // Add "🔴 Live now!" prefix if the block is live
+            const nameWithLiveStatus = block.live 
+                ? `🔴 Live now! - ${displayName}`
+                : `  ${displayName}`;
             selectOptions.push({
-                name: `  ${displayName}`,
+                name: nameWithLiveStatus,
                 description: block.url,
                 value: block.url,
             });
