@@ -56,27 +56,27 @@ function HelpPopup({ onClose, width, height }: { onClose: () => void; width: num
                 flexGrow={1}
                 focused={true}
                 padding={1}
-                // style={{
-                //     rootOptions: {
-                //         backgroundColor: "#1a1b26",
-                //     },
-                //     wrapperOptions: {
-                //         backgroundColor: "#1a1b26",
-                //     },
-                //     viewportOptions: {
-                //         backgroundColor: "#1a1b26",
-                //     },
-                //     contentOptions: {
-                //         backgroundColor: "#1a1b26",
-                //     },
-                //     scrollbarOptions: {
-                //         showArrows: true,
-                //         trackOptions: {
-                //             foregroundColor: "#7aa2f7",
-                //             backgroundColor: "#414868",
-                //         },
-                //     },
-                // }}
+            // style={{
+            //     rootOptions: {
+            //         backgroundColor: "#1a1b26",
+            //     },
+            //     wrapperOptions: {
+            //         backgroundColor: "#1a1b26",
+            //     },
+            //     viewportOptions: {
+            //         backgroundColor: "#1a1b26",
+            //     },
+            //     contentOptions: {
+            //         backgroundColor: "#1a1b26",
+            //     },
+            //     scrollbarOptions: {
+            //         showArrows: true,
+            //         trackOptions: {
+            //             foregroundColor: "#7aa2f7",
+            //             backgroundColor: "#414868",
+            //         },
+            //     },
+            // }}
             >
                 <box flexDirection="column" gap={1}>
                     <text attributes={TextAttributes.BOLD} fg="#7aa2f7">About Doras TUI</text>
@@ -222,16 +222,16 @@ function App() {
             const command = process.platform === 'darwin'
                 ? `open "https://github.com/tommerty/doras-tui"`
                 : process.platform === 'win32'
-                ? `start "https://github.com/tommerty/doras-tui"`
-                : `xdg-open "https://github.com/tommerty/doras-tui"`;
+                    ? `start "" "https://github.com/tommerty/doras-tui"`
+                    : `xdg-open "https://github.com/tommerty/doras-tui"`;
             exec(command);
         } else if (key.ctrl && key.name === "d") {
             // Open Doras homepage
             const command = process.platform === 'darwin'
                 ? `open "https://doras.to"`
                 : process.platform === 'win32'
-                ? `start "https://doras.to"`
-                : `xdg-open "https://doras.to"`;
+                    ? `start "" "https://doras.to"`
+                    : `xdg-open "https://doras.to"`;
             exec(command);
         }
     });
@@ -339,7 +339,7 @@ function ProfilePage({ userData, onBack, onNavigate }: { userData: UserData; onB
         pageBlocks.forEach((block) => {
             const displayName = block.metadata?.["tui-name"] || block.name;
             // Add "🔴 Live now!" prefix if the block is live
-            const nameWithLiveStatus = block.live 
+            const nameWithLiveStatus = block.live
                 ? `🔴 Live now! - ${displayName}`
                 : `  ${displayName}`;
             selectOptions.push({
@@ -355,7 +355,7 @@ function ProfilePage({ userData, onBack, onNavigate }: { userData: UserData; onB
         const command = process.platform === 'darwin'
             ? `open "${targetUrl}?utm_source=doras-tui"`
             : process.platform === 'win32'
-                ? `start "${targetUrl}?utm_source=doras-tui"`
+                ? `start "" "${targetUrl}?utm_source=doras-tui"`
                 : `xdg-open "${targetUrl}?utm_source=doras-tui"`;
 
         exec(command);
@@ -396,16 +396,16 @@ function ProfilePage({ userData, onBack, onNavigate }: { userData: UserData; onB
             const command = process.platform === 'darwin'
                 ? `open "https://github.com/tommerty/doras-tui"`
                 : process.platform === 'win32'
-                ? `start "https://github.com/tommerty/doras-tui"`
-                : `xdg-open "https://github.com/tommerty/doras-tui"`;
+                    ? `start "" "https://github.com/tommerty/doras-tui"`
+                    : `xdg-open "https://github.com/tommerty/doras-tui"`;
             exec(command);
         } else if (key.ctrl && key.name === "d") {
             // Open Doras homepage
             const command = process.platform === 'darwin'
                 ? `open "https://doras.to"`
                 : process.platform === 'win32'
-                ? `start "https://doras.to"`
-                : `xdg-open "https://doras.to"`;
+                    ? `start "" "https://doras.to"`
+                    : `xdg-open "https://doras.to"`;
             exec(command);
         } else if (key.name === "return" && selectedUrl) {
             // Allow opening profile URL, but not headers
